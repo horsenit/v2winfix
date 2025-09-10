@@ -1,0 +1,27 @@
+name: Build DLL
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build DLL
+        run: cl /LD dinput8.cpp /Fe:dinput8.dll
+
+      - name: Upload DLL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2winfix-dll
+          path: dinput8.dll
+          retention-days: 7
+          compression-level: 0
