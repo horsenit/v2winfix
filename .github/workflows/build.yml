@@ -1,0 +1,25 @@
+name: Build DLL
+
+on:
+  workflow_dispatch:   # lets you run manually
+  push:                # runs on code push
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup MSVC environment
+      uses: ilammy/msvc-dev-cmd@v1
+
+    - name: Build DLL
+      run: cl /LD dinput8.cpp /Fe:dinput8.dll
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: v2winfix-dll
+        path: dinput8.dll
